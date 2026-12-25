@@ -71,8 +71,8 @@ typedef enum {
 typedef long long mstime_t; /* millisecond time type. */
 typedef long long ustime_t; /* microsecond time type. */
 
-int stringmatchlen(const char *p, int plen, const char *s, int slen, int nocase);
-int prefixmatchlen(const char *pattern, int patternLen, const char *string, int stringLen, int nocase);
+int stringmatchlen(const char *p, size_t plen, const char *s, size_t slen, int nocase);
+int prefixmatchlen(const char *pattern, size_t patternLen, const char *string, size_t stringLen, int nocase);
 int stringmatch(const char *p, const char *s, int nocase);
 int stringmatchlen_fuzz_test(void);
 unsigned long long memtoull(const char *p, int *err);
@@ -100,10 +100,9 @@ sds getAbsolutePath(char *filename);
 long getTimeZone(void);
 int pathIsBaseName(char *path);
 int dirCreateIfMissing(char *dname);
-int dirExists(char *dname);
 int dirRemove(char *dname);
-int fileExist(char *filename);
 sds makePath(char *path, char *filename);
+int fsyncFile(int fd);
 int fsyncFileDir(const char *filename);
 int reclaimFilePageCache(int fd, size_t offset, size_t length);
 char *fgets_async_signal_safe(char *dest, int buff_size, int fd);
@@ -119,6 +118,8 @@ void getRandomSeedCString(char *buff, size_t len);
 void setRandomSeedCString(char *seed_str, size_t len);
 void getRandomHexChars(char *p, size_t len);
 void getRandomBytes(unsigned char *p, size_t len);
+int getSecureRandomHexChars(char *p, size_t len);
+int getSecureRandomBytes(unsigned char *p, size_t len);
 long long ustime(void);
 mstime_t mstime(void);
 void writePointerWithPadding(unsigned char *buf, const void *ptr);

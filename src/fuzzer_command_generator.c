@@ -48,7 +48,8 @@ typedef enum {
     CMD_GROUP_GEO = 8,
     CMD_GROUP_BITMAP = 9,
     CMD_GROUP_PUBSUB = 10,
-    CMD_GROUP_GENERIC = 11
+    CMD_GROUP_GENERIC = 11,
+    CMD_GROUP_PATH_HASH = 12
 } CommandGroupType;
 
 typedef enum {
@@ -217,6 +218,7 @@ static CommandGroupType mapGroupType(const sds groupStr) {
         {"hyperloglog", CMD_GROUP_HYPERLOGLOG},
         {"geo", CMD_GROUP_GEO},
         {"bitmap", CMD_GROUP_BITMAP},
+        {"pathhash", CMD_GROUP_PATH_HASH},
         {"pubsub", CMD_GROUP_PUBSUB},
         {"generic", CMD_GROUP_GENERIC},
         {NULL, CMD_GROUP_UNKNOWN}};
@@ -502,7 +504,7 @@ void generateRandomSpecialValue(FuzzerCommand *cmd, ConfigEntry *entry, const ch
             "e",  /* Evicted events */
             "KEA" /* Combination */
         };
-        appendArg(cmd, sdsnew(options[rand() % 14]));
+        appendArg(cmd, sdsnew(options[rand() % (sizeof(options) / sizeof(options[0]))]));
     } else if (strcasecmp(config_name, "oom-score-adj-values") == 0) {
         /* Format: <value> <value> <value> */
         int val1 = rand() % 1000;
@@ -1176,6 +1178,9 @@ static void addKeysToCommand(FuzzerCommand *cmd, int numkeys, CommandArgument *a
             break;
         case CMD_GROUP_BITMAP:
             keyPrefix = "bitmap";
+            break;
+        case CMD_GROUP_PATH_HASH:
+            keyPrefix = "pathhash";
             break;
         case CMD_GROUP_PUBSUB:
             keyPrefix = "channel";
